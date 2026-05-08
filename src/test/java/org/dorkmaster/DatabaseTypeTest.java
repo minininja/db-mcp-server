@@ -1,5 +1,6 @@
 package org.dorkmaster;
 
+import org.dorkmaster.provider.CassandraProvider;
 import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.OracleProvider;
 import org.junit.jupiter.api.Test;
@@ -50,6 +51,13 @@ class DatabaseTypeTest {
     }
 
     @Test
+    void fromStringParsesCassandra() {
+        assertEquals(DatabaseType.CASSANDRA, DatabaseType.fromString("cassandra"));
+        assertEquals(DatabaseType.CASSANDRA, DatabaseType.fromString("cql"));
+        assertEquals(DatabaseType.CASSANDRA, DatabaseType.fromString("CASSANDRA"));
+    }
+
+    @Test
     void fromStringThrowsForUnknown() {
         assertThrows(IllegalArgumentException.class, () -> DatabaseType.fromString("sqlite"));
     }
@@ -61,6 +69,7 @@ class DatabaseTypeTest {
         assertEquals(5432, DatabaseType.POSTGRES.defaultPort());
         assertEquals(9092, DatabaseType.H2.defaultPort());
         assertEquals(1521, DatabaseType.ORACLE.defaultPort());
+        assertEquals(9042, DatabaseType.CASSANDRA.defaultPort());
     }
 
     @Test
@@ -70,6 +79,7 @@ class DatabaseTypeTest {
         assertEquals("postgres", DatabaseType.POSTGRES.defaultUser());
         assertEquals("sa", DatabaseType.H2.defaultUser());
         assertEquals("system", DatabaseType.ORACLE.defaultUser());
+        assertEquals("cassandra", DatabaseType.CASSANDRA.defaultUser());
     }
 
     @Test
@@ -79,6 +89,7 @@ class DatabaseTypeTest {
         assertEquals("postgres", DatabaseType.POSTGRES.defaultDatabase());
         assertEquals("test", DatabaseType.H2.defaultDatabase());
         assertEquals("XE", DatabaseType.ORACLE.defaultDatabase());
+        assertEquals("", DatabaseType.CASSANDRA.defaultDatabase());
     }
 
     @Test
@@ -88,12 +99,14 @@ class DatabaseTypeTest {
         assertEquals("org.postgresql.Driver", DatabaseType.POSTGRES.driverClass());
         assertEquals("org.h2.Driver", DatabaseType.H2.driverClass());
         assertEquals("oracle.jdbc.OracleDriver", DatabaseType.ORACLE.driverClass());
+        assertEquals("", DatabaseType.CASSANDRA.driverClass());
     }
 
     @Test
     void providerReturnsCorrectType() {
         assertInstanceOf(H2Provider.class, DatabaseType.H2.provider());
         assertInstanceOf(OracleProvider.class, DatabaseType.ORACLE.provider());
+        assertInstanceOf(CassandraProvider.class, DatabaseType.CASSANDRA.provider());
     }
 
     @Test
@@ -103,5 +116,6 @@ class DatabaseTypeTest {
         assertEquals("jdbc:postgresql://myhost:5432/mydb", DatabaseType.POSTGRES.jdbcUrl("myhost", 5432, "mydb"));
         assertEquals("jdbc:h2:tcp://myhost:9092/mydb", DatabaseType.H2.jdbcUrl("myhost", 9092, "mydb"));
         assertEquals("jdbc:oracle:thin:@myhost:1521:mydb", DatabaseType.ORACLE.jdbcUrl("myhost", 1521, "mydb"));
+        assertEquals("", DatabaseType.CASSANDRA.jdbcUrl("myhost", 9042, "mykeyspace"));
     }
 }

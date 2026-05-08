@@ -1,5 +1,6 @@
 package org.dorkmaster;
 
+import org.dorkmaster.provider.CassandraProvider;
 import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.MssqlProvider;
 import org.dorkmaster.provider.MysqlProvider;
@@ -128,5 +129,11 @@ class DatabaseProviderTest {
     void oracleProviderVersionQuery() {
         var provider = new OracleProvider();
         assertTrue(provider.versionQuery().contains("v$instance"));
+    }
+
+    @Test
+    void cassandraProviderCanBeInstantiated() {
+        var provider = new CassandraProvider();
+        assertNotNull(provider);
     }
 }
