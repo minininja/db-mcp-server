@@ -1,6 +1,6 @@
 package org.dorkmaster.provider;
 
-public class H2Provider extends DatabaseProvider {
+public class H2Provider extends JdbcProvider {
 
     @Override
     public QueryInfo listTablesQuery(String schema) {

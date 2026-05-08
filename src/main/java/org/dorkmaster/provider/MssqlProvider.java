@@ -1,6 +1,6 @@
 package org.dorkmaster.provider;
 
-public class MssqlProvider extends DatabaseProvider {
+public class MssqlProvider extends JdbcProvider {
 
     @Override
     public QueryInfo listTablesQuery(String schema) {

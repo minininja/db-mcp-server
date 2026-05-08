@@ -1,6 +1,6 @@
 package org.dorkmaster.provider;
 
-public class PostgresProvider extends DatabaseProvider {
+public class PostgresProvider extends JdbcProvider {
 
     @Override
     public QueryInfo listTablesQuery(String schema) {

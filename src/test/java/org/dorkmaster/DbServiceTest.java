@@ -41,14 +41,15 @@ class DbServiceTest {
             public QueryInfo describeTableQuery(String schema, String tableName) {
                 return query("SELECT COLUMN_NAME AS name, DATA_TYPE AS type, IS_NULLABLE AS nullable, COLUMN_DEFAULT AS default_value, '' AS `key`, '' AS extra, '' AS comment FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? ORDER BY ORDINAL_POSITION", schema, tableName);
             }
-        };
 
-        dbService = new DbService(config, h2Provider) {
             @Override
-            Connection getConnection() throws SQLException {
+            protected Connection getConnection() throws SQLException {
                 return DriverManager.getConnection(H2_URL, "sa", "");
             }
         };
+        h2Provider.initialize(config);
+
+        dbService = new DbService(h2Provider);
     }
 
     @AfterEach

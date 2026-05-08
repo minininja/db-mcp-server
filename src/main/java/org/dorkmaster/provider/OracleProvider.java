@@ -1,6 +1,6 @@
 package org.dorkmaster.provider;
 
-public class OracleProvider extends DatabaseProvider {
+public class OracleProvider extends JdbcProvider {
 
     @Override
     public QueryInfo listTablesQuery(String schema) {

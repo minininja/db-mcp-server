@@ -1,22 +1,17 @@
 package org.dorkmaster.provider;
 
-import java.sql.*;
-import java.util.*;
+import org.dorkmaster.DatabaseConfig;
+
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
 
 public abstract class DatabaseProvider {
 
-    public record QueryInfo(String sql, List<Object> params) {}
+    public void initialize(DatabaseConfig config) {}
 
-    public abstract QueryInfo listTablesQuery(String schema);
-    public abstract QueryInfo describeTableQuery(String schema, String tableName);
-    public abstract String versionQuery();
-
-    protected static QueryInfo query(String sql, Object... params) {
-        return new QueryInfo(sql, List.of(params));
-    }
-
-    protected static String str(ResultSet rs, String label) throws SQLException {
-        String v = rs.getString(label);
-        return v != null ? v : "";
-    }
+    public abstract List<Map<String, Object>> listTables() throws SQLException;
+    public abstract List<Map<String, Object>> describeTable(String tableName) throws SQLException;
+    public abstract Map<String, Object> runQuery(String sql, List<Object> params) throws SQLException;
+    public abstract Map<String, Object> getDatabaseInfo() throws SQLException;
 }

@@ -2,9 +2,9 @@ package org.dorkmaster;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.dorkmaster.provider.DatabaseProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,8 +16,10 @@ class McpHandlerTest {
 
     @BeforeEach
     void setUp() {
-        var testConfig = new DatabaseConfig(DatabaseType.MYSQL, "localhost", 3306, "test", "root", "");
-        DbService stub = new DbService(testConfig) {
+        DatabaseProvider stubProvider = new DatabaseProvider() {
+            @Override
+            public void initialize(DatabaseConfig config) {}
+
             @Override
             public List<Map<String, Object>> listTables() {
                 return List.of(
@@ -68,13 +70,9 @@ class McpHandlerTest {
                         "type", "mysql", "host", "localhost", "port", 3306,
                         "database", "test", "user", "root", "version", "8.0.0");
             }
-
-            @Override
-            Connection getConnection() throws SQLException {
-                throw new UnsupportedOperationException();
-            }
         };
-        handler = new McpHandler(stub);
+
+        handler = new McpHandler(new DbService(stubProvider));
     }
 
     // --- helpers ---
