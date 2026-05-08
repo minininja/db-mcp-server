@@ -1,15 +1,19 @@
 package org.dorkmaster;
 
 import org.dorkmaster.provider.DatabaseProvider;
+import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.MssqlProvider;
 import org.dorkmaster.provider.MysqlProvider;
+import org.dorkmaster.provider.OracleProvider;
 import org.dorkmaster.provider.PostgresProvider;
 
 public enum DatabaseType {
     MYSQL,
     MARIADB,
     POSTGRES,
-    MSSQL;
+    MSSQL,
+    H2,
+    ORACLE;
 
     public static DatabaseType fromString(String s) {
         if (s == null || s.isBlank()) return POSTGRES;
@@ -18,6 +22,8 @@ public enum DatabaseType {
             case "mariadb" -> MARIADB;
             case "postgres", "postgresql", "pgsql" -> POSTGRES;
             case "mssql", "sqlserver", "sql_server", "microsoft sql server" -> MSSQL;
+            case "h2" -> H2;
+            case "oracle" -> ORACLE;
             default -> throw new IllegalArgumentException("Unsupported database type: " + s);
         };
     }
@@ -27,6 +33,8 @@ public enum DatabaseType {
             case MYSQL, MARIADB -> new MysqlProvider();
             case POSTGRES -> new PostgresProvider();
             case MSSQL -> new MssqlProvider();
+            case H2 -> new H2Provider();
+            case ORACLE -> new OracleProvider();
         };
     }
 
@@ -36,6 +44,8 @@ public enum DatabaseType {
             case MARIADB -> "org.mariadb.jdbc.Driver";
             case POSTGRES -> "org.postgresql.Driver";
             case MSSQL -> "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+            case H2 -> "org.h2.Driver";
+            case ORACLE -> "oracle.jdbc.OracleDriver";
         };
     }
 
@@ -44,6 +54,8 @@ public enum DatabaseType {
             case MYSQL, MARIADB -> 3306;
             case POSTGRES -> 5432;
             case MSSQL -> 1433;
+            case H2 -> 9092;
+            case ORACLE -> 1521;
         };
     }
 
@@ -52,6 +64,8 @@ public enum DatabaseType {
             case MYSQL, MARIADB -> "root";
             case POSTGRES -> "postgres";
             case MSSQL -> "sa";
+            case H2 -> "sa";
+            case ORACLE -> "system";
         };
     }
 
@@ -60,6 +74,8 @@ public enum DatabaseType {
             case MYSQL, MARIADB -> "mysql";
             case POSTGRES -> "postgres";
             case MSSQL -> "master";
+            case H2 -> "test";
+            case ORACLE -> "XE";
         };
     }
 
@@ -69,6 +85,8 @@ public enum DatabaseType {
             case MARIADB -> String.format("jdbc:mariadb://%s:%d/%s", host, port, database);
             case POSTGRES -> String.format("jdbc:postgresql://%s:%d/%s", host, port, database);
             case MSSQL -> String.format("jdbc:sqlserver://%s:%d;databaseName=%s;encrypt=false;trustServerCertificate=true", host, port, database);
+            case H2 -> String.format("jdbc:h2:tcp://%s:%d/%s", host, port, database);
+            case ORACLE -> String.format("jdbc:oracle:thin:@%s:%d:%s", host, port, database);
         };
     }
 }

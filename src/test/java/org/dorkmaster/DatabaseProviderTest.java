@@ -1,7 +1,9 @@
 package org.dorkmaster;
 
+import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.MssqlProvider;
 import org.dorkmaster.provider.MysqlProvider;
+import org.dorkmaster.provider.OracleProvider;
 import org.dorkmaster.provider.PostgresProvider;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -75,5 +77,56 @@ class DatabaseProviderTest {
     void mssqlProviderVersionQuery() {
         var provider = new MssqlProvider();
         assertTrue(provider.versionQuery().contains("@@VERSION"));
+    }
+
+    @Test
+    void h2ProviderGeneratesListTablesQuery() {
+        var provider = new H2Provider();
+        var qi = provider.listTablesQuery("PUBLIC");
+        assertTrue(qi.sql().contains("information_schema.tables"));
+        assertTrue(qi.sql().contains("TABLE_SCHEMA = ?"));
+        assertEquals("PUBLIC", qi.params().get(0));
+    }
+
+    @Test
+    void h2ProviderGeneratesDescribeTableQuery() {
+        var provider = new H2Provider();
+        var qi = provider.describeTableQuery("PUBLIC", "users");
+        assertTrue(qi.sql().contains("TYPE_NAME"));
+        assertEquals(2, qi.params().size());
+        assertEquals("PUBLIC", qi.params().get(0));
+        assertEquals("users", qi.params().get(1));
+    }
+
+    @Test
+    void h2ProviderVersionQuery() {
+        var provider = new H2Provider();
+        assertTrue(provider.versionQuery().contains("H2VERSION()"));
+    }
+
+    @Test
+    void oracleProviderGeneratesListTablesQuery() {
+        var provider = new OracleProvider();
+        var qi = provider.listTablesQuery("SYSTEM");
+        assertTrue(qi.sql().contains("all_tab_comments"));
+        assertTrue(qi.sql().contains("OWNER = ?"));
+        assertEquals("SYSTEM", qi.params().get(0));
+    }
+
+    @Test
+    void oracleProviderGeneratesDescribeTableQuery() {
+        var provider = new OracleProvider();
+        var qi = provider.describeTableQuery("SYSTEM", "users");
+        assertTrue(qi.sql().contains("all_tab_columns"));
+        assertTrue(qi.sql().contains("COLUMN_ID"));
+        assertEquals(2, qi.params().size());
+        assertEquals("SYSTEM", qi.params().get(0));
+        assertEquals("users", qi.params().get(1));
+    }
+
+    @Test
+    void oracleProviderVersionQuery() {
+        var provider = new OracleProvider();
+        assertTrue(provider.versionQuery().contains("v$instance"));
     }
 }
