@@ -9,11 +9,11 @@ public class DbMcpServer {
             System.err.println("Configuration error: " + e.getMessage());
             System.err.println();
             System.err.println("Usage: Set the following environment variables:");
-            System.err.println("  DB_TYPE      Database type: mysql, mariadb, or postgres (default: postgres)");
+            System.err.println("  DB_TYPE      Database type: mysql, mariadb, postgres, mssql, h2, oracle, cassandra (default: postgres)");
             System.err.println("  DB_HOST      Database host (default: localhost)");
-            System.err.println("  DB_PORT      Database port (default: 3306 for mysql/mariadb, 5432 for postgres)");
-            System.err.println("  DB_NAME      Database name (default: mysql for mysql/mariadb, postgres for postgres)");
-            System.err.println("  DB_USER      Database user (default: root for mysql/mariadb, postgres for postgres)");
+            System.err.println("  DB_PORT      Database port (default per type, see README)");
+            System.err.println("  DB_NAME      Database name / keyspace (default per type, see README)");
+            System.err.println("  DB_USER      Database user (default per type, see README)");
             System.err.println("  DB_PASSWORD  Database password (default: empty)");
             System.exit(1);
             return;
