@@ -18,6 +18,10 @@ public class DbService {
         this.provider = provider;
     }
 
+    public List<Map<String, Object>> listDatabases() throws SQLException {
+        return provider.listDatabases();
+    }
+
     public List<Map<String, Object>> listTables() throws SQLException {
         return provider.listTables();
     }

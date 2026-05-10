@@ -87,6 +87,15 @@ public enum DatabaseType {
         };
     }
 
+    public String defaultSchema() {
+        return switch (this) {
+            case POSTGRES -> "public";
+            case MSSQL -> "dbo";
+            case H2 -> "PUBLIC";
+            default -> null;
+        };
+    }
+
     public String jdbcUrl(String host, int port, String database) {
         return switch (this) {
             case MYSQL -> String.format("jdbc:mysql://%s:%d/%s", host, port, database);

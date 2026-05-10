@@ -8,8 +8,13 @@ public record DatabaseConfig(
     int port,
     String database,
     String user,
-    String password
+    String password,
+    String schema
 ) {
+    public DatabaseConfig(DatabaseType type, String host, int port, String database, String user, String password) {
+        this(type, host, port, database, user, password, null);
+    }
+
     public static DatabaseConfig fromEnv() {
         return fromMap(System.getenv());
     }
@@ -21,7 +26,22 @@ public record DatabaseConfig(
         String database = vars.getOrDefault("DB_NAME", type.defaultDatabase());
         String user = vars.getOrDefault("DB_USER", type.defaultUser());
         String password = vars.getOrDefault("DB_PASSWORD", "");
-        return new DatabaseConfig(type, host, port, database, user, password);
+        String schema = vars.getOrDefault("DB_SCHEMA", "");
+        return new DatabaseConfig(type, host, port, database, user, password, schema);
+    }
+
+    public String schema() {
+        if (schema != null && !schema.isBlank()) {
+            return schema;
+        }
+        String defaultSchema = type.defaultSchema();
+        if (defaultSchema != null) {
+            return defaultSchema;
+        }
+        if (type == DatabaseType.ORACLE) {
+            return user.toUpperCase();
+        }
+        return database;
     }
 
     private static int intFromMap(Map<String, String> vars, String key, int fallback) {

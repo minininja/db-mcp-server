@@ -74,11 +74,13 @@ Add to `opencode.json` in your project:
 
 ```json
 {
-  "mcpServers": {
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
     "database": {
-      "command": "java",
-      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
-      "env": {
+      "type": "local",
+      "command": ["java", "-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "enabled": true,
+      "environment": {
         "DB_TYPE": "postgres",
         "DB_HOST": "localhost",
         "DB_PORT": "5432",
@@ -104,6 +106,7 @@ Alternatively, set the environment variables in your shell before launching the 
 
 ## Supported tools
 
+- `list_databases` — list all databases on the connected server (catalogs/keyspaces)
 - `list_tables` — list all tables (or tables/views in the current database/schema)
 - `describe_table` — show column metadata for a table
 - `run_query` — execute a read-only SQL/CQL query and return results

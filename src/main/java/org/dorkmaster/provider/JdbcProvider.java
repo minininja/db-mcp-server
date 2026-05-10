@@ -39,8 +39,23 @@ public abstract class JdbcProvider extends DatabaseProvider {
     }
 
     @Override
+    public List<Map<String, Object>> listDatabases() throws SQLException {
+        List<Map<String, Object>> databases = new ArrayList<>();
+        try (Connection conn = getConnection()) {
+            try (ResultSet rs = conn.getMetaData().getCatalogs()) {
+                while (rs.next()) {
+                    Map<String, Object> db = new LinkedHashMap<>();
+                    db.put("name", rs.getString("TABLE_CAT"));
+                    databases.add(db);
+                }
+            }
+        }
+        return databases;
+    }
+
+    @Override
     public List<Map<String, Object>> listTables() throws SQLException {
-        QueryInfo qi = listTablesQuery(config.database());
+        QueryInfo qi = listTablesQuery(config.schema());
         List<Map<String, Object>> tables = new ArrayList<>();
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(qi.sql())) {
@@ -61,7 +76,7 @@ public abstract class JdbcProvider extends DatabaseProvider {
 
     @Override
     public List<Map<String, Object>> describeTable(String tableName) throws SQLException {
-        QueryInfo qi = describeTableQuery(config.database(), tableName);
+        QueryInfo qi = describeTableQuery(config.schema(), tableName);
         List<Map<String, Object>> columns = new ArrayList<>();
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(qi.sql())) {

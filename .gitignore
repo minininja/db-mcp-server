@@ -2,3 +2,8 @@ target/
 .idea/
 *.iml
 dependency-reduced-pom.xml
+
+# ignore test mcp configurations
+opencode.json
+claude.json
+

@@ -11,9 +11,9 @@ public class PostgresProvider extends JdbcProvider {
                            'pg_class'
                        ) AS comment
                 FROM pg_catalog.pg_tables
-                WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
+                WHERE schemaname = ?
                 ORDER BY tablename
-                """);
+                """, schema);
     }
 
     @Override

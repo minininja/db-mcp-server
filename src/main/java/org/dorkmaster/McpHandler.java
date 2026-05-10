@@ -75,6 +75,16 @@ public class McpHandler {
     private String handleToolsList(String id) {
         ArrayNode tools = json.createArrayNode();
 
+        ObjectNode listDatabases = json.createObjectNode();
+        listDatabases.put("name", "list_databases");
+        listDatabases.put("description", "List all databases on the connected server");
+        ObjectNode listDatabasesSchema = json.createObjectNode();
+        listDatabasesSchema.put("type", "object");
+        listDatabasesSchema.set("properties", json.createObjectNode());
+        listDatabasesSchema.set("required", json.createArrayNode());
+        listDatabases.set("inputSchema", listDatabasesSchema);
+        tools.add(listDatabases);
+
         ObjectNode listTables = json.createObjectNode();
         listTables.put("name", "list_tables");
         listTables.put("description", "List all tables in the database with their comments");
@@ -152,6 +162,7 @@ public class McpHandler {
 
         try {
             return switch (name) {
+                case "list_databases" -> callListDatabases(id);
                 case "list_tables" -> callListTables(id);
                 case "describe_table" -> callDescribeTable(id, arguments);
                 case "run_query" -> callRunQuery(id, arguments);
@@ -163,6 +174,21 @@ public class McpHandler {
         } catch (Exception e) {
             return toolError(id, "Error: " + e.getMessage());
         }
+    }
+
+    private String callListDatabases(String id) throws SQLException {
+        List<Map<String, Object>> databases = dbService.listDatabases();
+        StringBuilder sb = new StringBuilder();
+        if (databases.isEmpty()) {
+            sb.append("No databases found.");
+        } else {
+            sb.append(String.format("%-30s\n", "Database Name"));
+            sb.append("-".repeat(32)).append("\n");
+            for (Map<String, Object> db : databases) {
+                sb.append(String.format("%-30s\n", db.get("name")));
+            }
+        }
+        return textResult(id, sb.toString());
     }
 
     private String callListTables(String id) throws SQLException {

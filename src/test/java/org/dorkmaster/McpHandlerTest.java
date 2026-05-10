@@ -21,6 +21,13 @@ class McpHandlerTest {
             public void initialize(DatabaseConfig config) {}
 
             @Override
+            public List<Map<String, Object>> listDatabases() {
+                return List.of(
+                        Map.of("name", "testdb"),
+                        Map.of("name", "analytics"));
+            }
+
+            @Override
             public List<Map<String, Object>> listTables() {
                 return List.of(
                         Map.of("name", "users", "comment", "User accounts"),
@@ -143,11 +150,22 @@ class McpHandlerTest {
 
         Set<String> names = new HashSet<>();
         for (var t : tools) names.add(t.get("name").asText());
-        assertTrue(names.containsAll(Set.of("list_tables", "describe_table", "run_query", "get_database_info")));
+        assertTrue(names.containsAll(Set.of("list_databases", "list_tables", "describe_table", "run_query", "get_database_info")));
 
         for (var t : tools) {
             assertTrue(t.has("inputSchema"), t.get("name") + " missing inputSchema");
         }
+    }
+
+    // --- tools/call : list_databases ---
+
+    @Test
+    void dispatchListDatabasesReturnsDatabases() throws Exception {
+        String response = handler.dispatch("{\"jsonrpc\":\"2.0\",\"id\":\"1\",\"method\":\"tools/call\",\"params\":{\"name\":\"list_databases\"}}");
+        String text = textFromResult(response);
+        assertTrue(text.contains("testdb"));
+        assertTrue(text.contains("analytics"));
+        assertTrue(text.contains("Database Name"));
     }
 
     // --- tools/call : list_tables ---

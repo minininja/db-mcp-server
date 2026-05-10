@@ -38,6 +38,23 @@ public class CassandraProvider extends DatabaseProvider {
     }
 
     @Override
+    public List<Map<String, Object>> listDatabases() throws SQLException {
+        try {
+            ResultSet rs = session().execute(SimpleStatement.newInstance(
+                    "SELECT keyspace_name FROM system_schema.keyspaces"));
+            List<Map<String, Object>> keyspaces = new ArrayList<>();
+            for (Row row : rs) {
+                Map<String, Object> ks = new LinkedHashMap<>();
+                ks.put("name", row.getString("keyspace_name"));
+                keyspaces.add(ks);
+            }
+            return keyspaces;
+        } catch (Exception e) {
+            throw new SQLException("Error listing keyspaces: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public List<Map<String, Object>> listTables() throws SQLException {
         try {
             String cql;

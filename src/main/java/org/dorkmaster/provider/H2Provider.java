@@ -17,14 +17,14 @@ public class H2Provider extends JdbcProvider {
         return query("""
                 SELECT
                     COLUMN_NAME       AS name,
-                    TYPE_NAME         AS type,
+                    DATA_TYPE         AS type,
                     IS_NULLABLE       AS nullable,
                     COLUMN_DEFAULT    AS default_value,
                     ''                AS "key",
                     ''                AS extra,
                     CAST(COALESCE(REMARKS, '') AS VARCHAR) AS comment
                 FROM information_schema.columns
-                WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?
+                WHERE TABLE_SCHEMA = ? AND UPPER(TABLE_NAME) = UPPER(?)
                 ORDER BY ORDINAL_POSITION
                 """, schema, tableName);
     }

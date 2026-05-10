@@ -41,7 +41,8 @@ class DatabaseProviderTest {
         var provider = new PostgresProvider();
         var qi = provider.listTablesQuery("public");
         assertTrue(qi.sql().contains("pg_catalog.pg_tables"));
-        assertTrue(qi.params().isEmpty());
+        assertEquals(1, qi.params().size());
+        assertEquals("public", qi.params().get(0));
     }
 
     @Test
@@ -93,7 +94,7 @@ class DatabaseProviderTest {
     void h2ProviderGeneratesDescribeTableQuery() {
         var provider = new H2Provider();
         var qi = provider.describeTableQuery("PUBLIC", "users");
-        assertTrue(qi.sql().contains("TYPE_NAME"));
+        assertTrue(qi.sql().contains("DATA_TYPE"));
         assertEquals(2, qi.params().size());
         assertEquals("PUBLIC", qi.params().get(0));
         assertEquals("users", qi.params().get(1));
