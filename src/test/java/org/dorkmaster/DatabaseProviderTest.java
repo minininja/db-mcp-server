@@ -1,11 +1,13 @@
 package org.dorkmaster;
 
 import org.dorkmaster.provider.CassandraProvider;
+import org.dorkmaster.provider.DuckDbProvider;
 import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.MssqlProvider;
 import org.dorkmaster.provider.MysqlProvider;
 import org.dorkmaster.provider.OracleProvider;
 import org.dorkmaster.provider.PostgresProvider;
+import org.dorkmaster.provider.SqliteProvider;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -136,5 +138,55 @@ class DatabaseProviderTest {
     void cassandraProviderCanBeInstantiated() {
         var provider = new CassandraProvider();
         assertNotNull(provider);
+    }
+
+    @Test
+    void sqliteProviderGeneratesListTablesQuery() {
+        var provider = new SqliteProvider();
+        var qi = provider.listTablesQuery("main");
+        assertTrue(qi.sql().contains("sqlite_master"));
+        assertTrue(qi.sql().contains("type = 'table'"));
+        assertTrue(qi.params().isEmpty());
+    }
+
+    @Test
+    void sqliteProviderGeneratesDescribeTableQuery() {
+        var provider = new SqliteProvider();
+        var qi = provider.describeTableQuery("main", "users");
+        assertTrue(qi.sql().contains("pragma_table_info"));
+        assertEquals(1, qi.params().size());
+        assertEquals("users", qi.params().get(0));
+    }
+
+    @Test
+    void sqliteProviderVersionQuery() {
+        var provider = new SqliteProvider();
+        assertTrue(provider.versionQuery().contains("sqlite_version()"));
+    }
+
+    @Test
+    void duckdbProviderGeneratesListTablesQuery() {
+        var provider = new DuckDbProvider();
+        var qi = provider.listTablesQuery("main");
+        assertTrue(qi.sql().contains("information_schema.tables"));
+        assertTrue(qi.sql().contains("table_schema = ?"));
+        assertEquals("main", qi.params().get(0));
+    }
+
+    @Test
+    void duckdbProviderGeneratesDescribeTableQuery() {
+        var provider = new DuckDbProvider();
+        var qi = provider.describeTableQuery("main", "users");
+        assertTrue(qi.sql().contains("information_schema.columns"));
+        assertTrue(qi.sql().contains("table_schema = ?"));
+        assertEquals(2, qi.params().size());
+        assertEquals("main", qi.params().get(0));
+        assertEquals("users", qi.params().get(1));
+    }
+
+    @Test
+    void duckdbProviderVersionQuery() {
+        var provider = new DuckDbProvider();
+        assertTrue(provider.versionQuery().contains("version()"));
     }
 }

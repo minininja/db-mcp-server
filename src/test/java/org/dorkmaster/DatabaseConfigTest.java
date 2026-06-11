@@ -69,7 +69,7 @@ class DatabaseConfigTest {
     @Test
     void fromMapThrowsForUnsupportedType() {
         assertThrows(IllegalArgumentException.class, () ->
-            DatabaseConfig.fromMap(Map.of("DB_TYPE", "sqlite")));
+            DatabaseConfig.fromMap(Map.of("DB_TYPE", "unsupportedDb")));
     }
 
     @Test

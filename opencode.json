@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "database": {
+      "type": "local",
+      "command": ["java", "-jar", "target/db-mcp-server-1.0.0.jar"],
+      "enabled": true,
+      "environment": {
+        "DB_TYPE": "cassandra",
+        "DB_HOST": "localhost",
+        "DB_PORT": "9042",
+        "DB_NAME": "",
+        "DB_USER": "cassandra",
+        "DB_PASSWORD": "cassandra"
+      }
+    }
+  }
+}

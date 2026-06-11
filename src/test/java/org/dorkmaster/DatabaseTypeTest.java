@@ -1,8 +1,10 @@
 package org.dorkmaster;
 
 import org.dorkmaster.provider.CassandraProvider;
+import org.dorkmaster.provider.DuckDbProvider;
 import org.dorkmaster.provider.H2Provider;
 import org.dorkmaster.provider.OracleProvider;
+import org.dorkmaster.provider.SqliteProvider;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,8 +60,21 @@ class DatabaseTypeTest {
     }
 
     @Test
+    void fromStringParsesSqlite() {
+        assertEquals(DatabaseType.SQLITE, DatabaseType.fromString("sqlite"));
+        assertEquals(DatabaseType.SQLITE, DatabaseType.fromString("sqlite3"));
+        assertEquals(DatabaseType.SQLITE, DatabaseType.fromString("SQLITE"));
+    }
+
+    @Test
+    void fromStringParsesDuckdb() {
+        assertEquals(DatabaseType.DUCKDB, DatabaseType.fromString("duckdb"));
+        assertEquals(DatabaseType.DUCKDB, DatabaseType.fromString("DUCKDB"));
+    }
+
+    @Test
     void fromStringThrowsForUnknown() {
-        assertThrows(IllegalArgumentException.class, () -> DatabaseType.fromString("sqlite"));
+        assertThrows(IllegalArgumentException.class, () -> DatabaseType.fromString("cockroach"));
     }
 
     @Test
@@ -70,6 +85,8 @@ class DatabaseTypeTest {
         assertEquals(9092, DatabaseType.H2.defaultPort());
         assertEquals(1521, DatabaseType.ORACLE.defaultPort());
         assertEquals(9042, DatabaseType.CASSANDRA.defaultPort());
+        assertEquals(0, DatabaseType.SQLITE.defaultPort());
+        assertEquals(0, DatabaseType.DUCKDB.defaultPort());
     }
 
     @Test
@@ -80,6 +97,8 @@ class DatabaseTypeTest {
         assertEquals("sa", DatabaseType.H2.defaultUser());
         assertEquals("system", DatabaseType.ORACLE.defaultUser());
         assertEquals("cassandra", DatabaseType.CASSANDRA.defaultUser());
+        assertEquals("", DatabaseType.SQLITE.defaultUser());
+        assertEquals("", DatabaseType.DUCKDB.defaultUser());
     }
 
     @Test
@@ -90,6 +109,8 @@ class DatabaseTypeTest {
         assertEquals("test", DatabaseType.H2.defaultDatabase());
         assertEquals("XE", DatabaseType.ORACLE.defaultDatabase());
         assertEquals("", DatabaseType.CASSANDRA.defaultDatabase());
+        assertEquals(":memory:", DatabaseType.SQLITE.defaultDatabase());
+        assertEquals(":memory:", DatabaseType.DUCKDB.defaultDatabase());
     }
 
     @Test
@@ -100,6 +121,8 @@ class DatabaseTypeTest {
         assertEquals("org.h2.Driver", DatabaseType.H2.driverClass());
         assertEquals("oracle.jdbc.OracleDriver", DatabaseType.ORACLE.driverClass());
         assertEquals("", DatabaseType.CASSANDRA.driverClass());
+        assertEquals("org.sqlite.JDBC", DatabaseType.SQLITE.driverClass());
+        assertEquals("org.duckdb.DuckDBDriver", DatabaseType.DUCKDB.driverClass());
     }
 
     @Test
@@ -107,6 +130,8 @@ class DatabaseTypeTest {
         assertInstanceOf(H2Provider.class, DatabaseType.H2.provider());
         assertInstanceOf(OracleProvider.class, DatabaseType.ORACLE.provider());
         assertInstanceOf(CassandraProvider.class, DatabaseType.CASSANDRA.provider());
+        assertInstanceOf(SqliteProvider.class, DatabaseType.SQLITE.provider());
+        assertInstanceOf(DuckDbProvider.class, DatabaseType.DUCKDB.provider());
     }
 
     @Test
@@ -117,5 +142,7 @@ class DatabaseTypeTest {
         assertEquals("jdbc:h2:tcp://myhost:9092/mydb", DatabaseType.H2.jdbcUrl("myhost", 9092, "mydb"));
         assertEquals("jdbc:oracle:thin:@myhost:1521:mydb", DatabaseType.ORACLE.jdbcUrl("myhost", 1521, "mydb"));
         assertEquals("", DatabaseType.CASSANDRA.jdbcUrl("myhost", 9042, "mykeyspace"));
+        assertEquals("jdbc:sqlite:/data/mydb.db", DatabaseType.SQLITE.jdbcUrl("myhost", 0, "/data/mydb.db"));
+        assertEquals("jdbc:duckdb:/data/mydb.db", DatabaseType.DUCKDB.jdbcUrl("myhost", 0, "/data/mydb.db"));
     }
 }

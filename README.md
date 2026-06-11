@@ -1,6 +1,6 @@
 # DB MCP Server
 
-MCP server for database introspection and read-only queries. Supports MySQL, MariaDB, PostgreSQL, MSSQL, H2, Oracle, and Cassandra.
+MCP server for database introspection and read-only queries. Supports MySQL, MariaDB, PostgreSQL, MSSQL, H2, Oracle, Cassandra, SQLite, and DuckDB.
 
 ## Build
 
@@ -34,6 +34,8 @@ Set environment variables to configure the database connection:
 | h2         | 9092        | test             | sa          |
 | oracle     | 1521        | XE               | system      |
 | cassandra  | 9042        | (empty)          | cassandra   |
+| sqlite     | —           | :memory:         | (empty)     |
+| duckdb     | —           | :memory:         | (empty)     |
 
 ## Running
 
@@ -99,7 +101,7 @@ Alternatively, set the environment variables in your shell before launching the 
 
 - `DatabaseProvider` — abstract interface with `initialize`, `listTables`, `describeTable`, `runQuery`, `getDatabaseInfo`
 - `JdbcProvider` — shared abstract superclass for all JDBC-based providers (connection management, result-set mapping, read-only enforcement)
-- `MysqlProvider`, `PostgresProvider`, `MssqlProvider`, `H2Provider`, `OracleProvider` — RDBMS implementations extending `JdbcProvider`
+- `MysqlProvider`, `PostgresProvider`, `MssqlProvider`, `H2Provider`, `OracleProvider`, `SqliteProvider`, `DuckDbProvider` — RDBMS implementations extending `JdbcProvider`
 - `CassandraProvider` — non-JDBC implementation using DataStax Java driver directly
 - `DbService` — thin delegator that selects the provider based on `DatabaseType`
 - `McpHandler` — JSON-RPC handler for the MCP protocol
