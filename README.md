@@ -47,9 +47,30 @@ The server communicates over stdin/stdout using the MCP JSON-RPC protocol.
 
 ## MCP Setup
 
-### Claude Code
+Set the `DB_*` environment variables in your MCP client configuration. Examples for each supported type:
 
-Add to `~/.claude/commands.json` or `claude.json` in your project:
+### MySQL / MariaDB
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "mysql",
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_NAME": "titanic",
+        "DB_USER": "darcy",
+        "DB_PASSWORD": "elizabeth"
+      }
+    }
+  }
+}
+```
+
+### PostgreSQL
 
 ```json
 {
@@ -61,41 +82,134 @@ Add to `~/.claude/commands.json` or `claude.json` in your project:
         "DB_TYPE": "postgres",
         "DB_HOST": "localhost",
         "DB_PORT": "5432",
-        "DB_NAME": "mydb",
-        "DB_USER": "myuser",
-        "DB_PASSWORD": "mypass"
+        "DB_NAME": "mayflower",
+        "DB_USER": "gatsby",
+        "DB_PASSWORD": "daisy"
       }
     }
   }
 }
 ```
 
-### opencode
-
-Add to `opencode.json` in your project:
+### MSSQL
 
 ```json
 {
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
+  "mcpServers": {
     "database": {
-      "type": "local",
-      "command": ["java", "-jar", "/path/to/db-mcp-server-1.0.0.jar"],
-      "enabled": true,
-      "environment": {
-        "DB_TYPE": "postgres",
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "mssql",
         "DB_HOST": "localhost",
-        "DB_PORT": "5432",
-        "DB_NAME": "mydb",
-        "DB_USER": "myuser",
-        "DB_PASSWORD": "mypass"
+        "DB_PORT": "1433",
+        "DB_NAME": "endeavour",
+        "DB_USER": "rhett",
+        "DB_PASSWORD": "scarlett"
       }
     }
   }
 }
 ```
 
-Alternatively, set the environment variables in your shell before launching the MCP client.
+### H2
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "h2",
+        "DB_HOST": "localhost",
+        "DB_PORT": "9092",
+        "DB_NAME": "beagle",
+        "DB_USER": "heathcliff",
+        "DB_PASSWORD": "catherine"
+      }
+    }
+  }
+}
+```
+
+### Oracle
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "oracle",
+        "DB_HOST": "localhost",
+        "DB_PORT": "1521",
+        "DB_NAME": "XE",
+        "DB_USER": "odysseus",
+        "DB_PASSWORD": "penelope"
+      }
+    }
+  }
+}
+```
+
+### Cassandra
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "cassandra",
+        "DB_HOST": "localhost",
+        "DB_PORT": "9042",
+        "DB_NAME": "",
+        "DB_USER": "tarzan",
+        "DB_PASSWORD": "jane"
+      }
+    }
+  }
+}
+```
+
+### SQLite
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "sqlite",
+        "DB_NAME": "/path/to/quark.db"
+      }
+    }
+  }
+}
+```
+
+### DuckDB
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "java",
+      "args": ["-jar", "/path/to/db-mcp-server-1.0.0.jar"],
+      "env": {
+        "DB_TYPE": "duckdb",
+        "DB_NAME": "/path/to/fjord.db"
+      }
+    }
+  }
+}
+```
+
+For file-based types (SQLite, DuckDB), omit `DB_HOST`, `DB_PORT`, `DB_USER`, and `DB_PASSWORD`. Set `DB_NAME` to `:memory:` for an in-memory database.
 
 ## Architecture
 
