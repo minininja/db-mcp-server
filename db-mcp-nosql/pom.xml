@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.dorkmaster</groupId>
+        <artifactId>db-mcp</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>db-mcp-nosql</artifactId>
+    <packaging>jar</packaging>
+    <name>DB MCP NoSQL</name>
+    <description>NoSQL database support via native drivers (Elasticsearch, MongoDB, Cassandra)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.dorkmaster</groupId>
+            <artifactId>db-mcp-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.elasticsearch.client</groupId>
+            <artifactId>elasticsearch-rest-client</artifactId>
+            <version>8.15.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mongodb</groupId>
+            <artifactId>mongodb-driver-sync</artifactId>
+            <version>5.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.datastax.oss</groupId>
+            <artifactId>java-driver-core</artifactId>
+            <version>4.17.0</version>
+        </dependency>
+    </dependencies>
+</project>

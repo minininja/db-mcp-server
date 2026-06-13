@@ -2,6 +2,8 @@ target/
 .idea/
 *.iml
 dependency-reduced-pom.xml
+.DS_Store
+derby.log
 
 # ignore test mcp configurations
 opencode.json

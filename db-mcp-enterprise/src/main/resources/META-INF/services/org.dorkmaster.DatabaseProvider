@@ -1,0 +1,5 @@
+org.dorkmaster.provider.OracleProvider
+org.dorkmaster.provider.Db2Provider
+org.dorkmaster.provider.InformixProvider
+org.dorkmaster.provider.SybaseProvider
+org.dorkmaster.provider.FirebirdProvider

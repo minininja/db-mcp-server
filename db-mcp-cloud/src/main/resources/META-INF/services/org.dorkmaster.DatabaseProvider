@@ -1,0 +1,8 @@
+org.dorkmaster.provider.SnowflakeProvider
+org.dorkmaster.provider.ClickHouseProvider
+org.dorkmaster.provider.TrinoProvider
+org.dorkmaster.provider.HiveProvider
+org.dorkmaster.provider.HanaProvider
+org.dorkmaster.provider.VerticaProvider
+org.dorkmaster.provider.RedshiftProvider
+org.dorkmaster.provider.BigQueryProvider

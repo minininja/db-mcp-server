@@ -1,0 +1,3 @@
+org.dorkmaster.provider.ElasticsearchProvider
+org.dorkmaster.provider.MongoDbProvider
+org.dorkmaster.provider.CassandraProvider

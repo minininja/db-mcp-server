@@ -1,0 +1,3 @@
+org.dorkmaster.provider.DuckDbProvider
+org.dorkmaster.provider.DerbyProvider
+org.dorkmaster.provider.HsqldbProvider
