@@ -185,21 +185,20 @@ BigQuery uses Google Cloud application-default credentials. Set `DB_NAME` to you
 
 ### BYO (Bring Your Own)
 
-Supply your own JDBC driver JAR on the classpath or via a `plugins/` directory. Only `run_query` and `run_query_write` tools are available — no database/table introspection.
+Supply your own JDBC driver JAR on the classpath or via a `plugins/` directory. Only `run_query` and `run_query_write` tools are available — no database/table introspection.  You will also need to specify any additional class path entries required to load the driver for your database.
 
 ```json
 {
   "mcpServers": {
     "database": {
       "command": "java",
-      "args": ["-jar", "/path/to/db-mcp-core/target/db-mcp-core-1.0.0.jar"],
+      "args": ["-jar", "/path/to/db-mcp-core/target/db-mcp-core-1.0.0.jar", "-cp", "your driver jar here"],
       "env": {
         "DB_TYPE": "byo",
-        "DB_DRIVER_CLASS": "org.postgresql.Driver",
-        "DB_JDBC_URL": "jdbc:postgresql://localhost:5432/mydb",
-        "DB_USER": "admin",
-        "DB_PASSWORD": "secret",
-        "DB_DANGEROUS": "true"
+        "DB_DRIVER_CLASS": "<your driver's class here>",
+        "DB_JDBC_URL": "jdbc:.....",
+        "DB_USER": "katniss",
+        "DB_PASSWORD": "peeta"
       }
     }
   }
